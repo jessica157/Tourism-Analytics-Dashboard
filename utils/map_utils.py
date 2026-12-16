@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from urllib.parse import quote
 
+import numpy as np
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
@@ -62,6 +63,9 @@ def gabung_lokasi(lokasi: pd.DataFrame, final: pd.DataFrame):
     wajib = {"attraction", "latitude", "longitude"}
     if not wajib.issubset(lokasi.columns):
         raise ValueError(f"{C.FILE_LOC} harus memiliki kolom: {', '.join(sorted(wajib))}")
+    wajib_final = {"Attraction", "Rating"}
+    if not wajib_final.issubset(final.columns):
+        raise ValueError("Data final harus memiliki kolom Attraction dan Rating.")
     g = final.groupby("Attraction")
     m = g.agg(n=("Rating", "size"), rating=("Rating", "mean"), destinasi_data=("Destinasi", "first"),
               tipe=("AttractionType", "first"), alamat_data=("AttractionAddress", "first")).reset_index()
@@ -74,13 +78,41 @@ def gabung_lokasi(lokasi: pd.DataFrame, final: pd.DataFrame):
     t = t[t["_merge"] == "both"].drop(columns="_merge").copy()
     t["latitude"] = pd.to_numeric(t["latitude"], errors="coerce")
     t["longitude"] = pd.to_numeric(t["longitude"], errors="coerce")
-    info["tanpa_koordinat"] = t.loc[t["latitude"].isna() | t["longitude"].isna(), "attraction"].tolist()
+    valid_lat = t["latitude"].between(-90, 90, inclusive="both") & np.isfinite(t["latitude"])
+    valid_lon = t["longitude"].between(-180, 180, inclusive="both") & np.isfinite(t["longitude"])
+    info["tanpa_koordinat"] = t.loc[~(valid_lat & valid_lon), "attraction"].tolist()
     t = t.dropna(subset=["latitude", "longitude"])
-    t["destinasi"] = t.get("destinasi", pd.Series(index=t.index, dtype=object)).fillna(t["destinasi_data"])
-    t["alamat"] = t.get("address", pd.Series(index=t.index, dtype=object)).fillna(t["alamat_data"]).fillna("-")
+    t = t.loc[valid_lat.loc[t.index] & valid_lon.loc[t.index]].copy()
+    t["destinasi"] = t.get("destinasi", pd.Series(index=t.index, dtype=object))
+    if "destinasi" not in t:
+        t["destinasi"] = pd.NA
+    t["destinasi"] = t["destinasi"].fillna(t["destinasi_data"]).fillna("Tidak diketahui")
+    t["alamat"] = t.get("address", pd.Series(index=t.index, dtype=object))
+    if "address" not in t:
+        t["alamat"] = pd.NA
+    t["alamat"] = t["alamat"].fillna(t["alamat_data"]).fillna("-")
+    t["attraction"] = t["attraction"].astype(str)
     t["rating_txt"] = t["rating"].map(lambda x: idn(x, 2))
     t["n_txt"] = t["n"].map(lambda x: idn(x))
     return t.reset_index(drop=True), info
+
+
+def ambil_atraksi_klik(ev) -> str | None:
+    """Ambil nama atraksi dari berbagai bentuk payload seleksi Streamlit/PyDeck."""
+    try:
+        selection = ev.selection if hasattr(ev, "selection") else ev
+        if not isinstance(selection, dict):
+            return None
+        objects = selection.get("objects", {})
+        if not isinstance(objects, dict):
+            return None
+        atraksi = objects.get("atraksi", [])
+        if not isinstance(atraksi, (list, tuple)) or not atraksi:
+            return None
+        nama = atraksi[0].get("attraction")
+        return str(nama) if nama else None
+    except (AttributeError, KeyError, IndexError, TypeError):
+        return None
 
 
 def buat_deck(t: pd.DataFrame, terpilih: str | None = None) -> pdk.Deck:
@@ -99,7 +131,7 @@ def buat_deck(t: pd.DataFrame, terpilih: str | None = None) -> pdk.Deck:
                        "<span style='opacity:.85'>{destinasi} · {alamat}</span>",
                "style": {"backgroundColor": "#0F2D52", "color": "white", "fontFamily": "Poppins, sans-serif",
                          "fontSize": "12px", "borderRadius": "8px", "maxWidth": "260px"}}
-    view = pdk.ViewState(latitude=-8.0, longitude=112.6, zoom=6.0, pitch=0)
+    view = pdk.ViewState(latitude=-7.95, longitude=112.2, zoom=6.5, pitch=0)
     return pdk.Deck(layers=layers, initial_view_state=view, map_style="light", tooltip=tooltip)
 
 
@@ -114,7 +146,7 @@ def kartu_destinasi(r: pd.Series) -> None:
         st.markdown("<div class='photo-ph'>📷 Foto belum tersedia.<br>Letakkan file di <code>assets/images/"
                     f"{slug(r['attraction'])}.jpg</code> atau jalankan <code>scripts/fetch_photos.py</code>.</div>",
                     unsafe_allow_html=True)
-    st.markdown(f"### {r['attraction']}")
+    st.markdown(f"#### {r['attraction']}")
     st.markdown(f"<span class='chip'>{r['destinasi']}</span><span class='chip'>{r.get('tipe', '')}</span>",
                 unsafe_allow_html=True)
     a, b = st.columns(2)
@@ -123,9 +155,10 @@ def kartu_destinasi(r: pd.Series) -> None:
     st.markdown(f"📍 {r['alamat']}")
     tipe = str(r.get("tipe_koordinat", "") or "")
     status = str(r.get("status_koordinat", "") or "")
-    verif = status.lower().startswith("terverifikasi")
-    st.markdown(f"<span class='chip {'ok' if verif else 'warn'}'>{tipe or 'Koordinat'} · {status or 'status tidak diketahui'}</span>",
-                unsafe_allow_html=True)
+    if tipe or status:
+        verif = status.lower().startswith("terverifikasi")
+        st.markdown(f"<span class='chip {'ok' if verif else 'warn'}'>{tipe or 'Koordinat'} · {status or 'status tidak diketahui'}</span>",
+                    unsafe_allow_html=True)
     cat = r.get("catatan")
     if isinstance(cat, str) and cat:
         st.caption(cat)
@@ -145,17 +178,16 @@ def render_peta(data, key: str = "peta_destinasi") -> None:
         st.warning("Tidak ada atraksi yang cocok antara file lokasi dan data transaksi.")
         return
 
-    kol_peta, kol_kartu = st.columns([1.7, 1])
+    kol_peta, kol_kartu = st.columns([1.55, 1], gap="large", vertical_alignment="top")
     sel_key, last_key = f"{key}_pilih", f"{key}_last"
     with kol_peta:
-        ev = st.pydeck_chart(buat_deck(t, st.session_state.get(sel_key)), on_select="rerun",
-                             selection_mode="single-object", key=key, height=540)
-    klik = None
-    try:
-        objs = ev.selection["objects"].get("atraksi", [])
-        klik = objs[0].get("attraction") if objs else None
-    except Exception:  # noqa: BLE001
-        klik = None
+        try:
+            ev = st.pydeck_chart(buat_deck(t, st.session_state.get(sel_key)), on_select="rerun",
+                                 selection_mode="single-object", key=key, height=620)
+        except Exception as e:  # noqa: BLE001
+            st.error(f"Peta tidak dapat ditampilkan: {e}")
+            ev = None
+    klik = ambil_atraksi_klik(ev) if ev is not None else None
     if klik and klik != st.session_state.get(last_key):
         st.session_state[last_key] = klik
         st.session_state[sel_key] = klik
@@ -174,11 +206,7 @@ def render_peta(data, key: str = "peta_destinasi") -> None:
     lg = st.columns(3)
     for col, (d, w) in zip(lg, WARNA_PIN.items()):
         col.markdown(f"<span class='chip' style='background:{w}22;color:{w}'>● {d}</span>", unsafe_allow_html=True)
-    n_perk = int((~t["status_koordinat"].fillna("").str.lower().str.startswith("terverifikasi")).sum()) \
-        if "status_koordinat" in t else len(t)
-    st.caption(f"{len(t)} destinasi dipetakan dari `{C.FILE_LOC}`. Koordinat yang belum diverifikasi: {n_perk}. Titik "
-               "'representatif' mewakili pantai/kawasan/kota, bukan lokasi persis. Rating dan jumlah transaksi memakai semua "
-               "tahun pada data final.")
+
     if info["hanya_lokasi"] or info["hanya_data"] or info["tanpa_koordinat"]:
         with st.expander("Peringatan pencocokan nama atraksi"):
             if info["hanya_lokasi"]:
