@@ -31,7 +31,7 @@ def render():
         ("Rata-rata rating", idn(f["Rating"].mean(), 2), f"{idn(f['Tinggi'].mean() * 100, 1)}% memberi rating 4–5"),
         ("Negara asal", str(f.loc[f["Wisatawan"] != "Tidak diketahui", "Country"].nunique()),
          f"{idn((f['Wisatawan'] == 'Domestik').mean() * 100, 1)}% domestik"),
-    ], column_ratios=[1.2, 0.75, 1, 1, 1])
+    ], column_ratios=[1.2, 0.75, 1, 1, 1], equal_height=True)
     n_dup = data.info.get("transaksi_id_duplikat", 0)
     if n_dup:
         ui.note(f"Peringatan: ada <b>{idn(n_dup)}</b> TransactionId ganda pada data final. Periksa proses merge agar satu transaksi "

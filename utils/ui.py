@@ -47,6 +47,7 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textare
 .card {{ background: #FFFDF8; border-radius: 16px; padding: 16px 18px; border: 1px solid #DCCBAF;
          box-shadow: 0 4px 14px rgba(131, 45, 12, .08); animation: fadeUp .6s ease-out both; height: 100%;
          transition: transform .25s ease, box-shadow .25s ease; }}
+.card.kpi-card {{ height: 136px; box-sizing: border-box; }}
 .card:hover {{ transform: translateY(-3px); box-shadow: 0 8px 20px rgba(131, 45, 12, .16); }}
 .card .label {{ color: #6D604F; font-size: .82rem; margin-bottom: 2px; }}
 .card .value {{ color: {C.COKLAT_TUA}; font-size: 1.65rem; font-weight: 700; line-height: 1.2; }}
@@ -164,16 +165,22 @@ def page_start(judul: str, sub: str, data=None) -> None:
             st.caption(c)
 
 
-def card(label: str, value: str, sub: str = "") -> None:
-    st.markdown(f'<div class="card"><div class="label">{label}</div><div class="value">{value}</div>'
+def card(label: str, value: str, sub: str = "", *, kpi: bool = False) -> None:
+    css_class = "card kpi-card" if kpi else "card"
+    st.markdown(f'<div class="{css_class}"><div class="label">{label}</div><div class="value">{value}</div>'
                 f'<div class="sub">{sub}</div></div>', unsafe_allow_html=True)
 
 
-def kpi_row(items: list[tuple], column_ratios: list[float] | None = None) -> None:
+def kpi_row(
+    items: list[tuple],
+    column_ratios: list[float] | None = None,
+    *,
+    equal_height: bool = False,
+) -> None:
     columns = st.columns(column_ratios or len(items))
     for col, it in zip(columns, items):
         with col:
-            card(*it)
+            card(*it, kpi=equal_height)
 
 
 def note(teks: str, jenis: str = "") -> None:
