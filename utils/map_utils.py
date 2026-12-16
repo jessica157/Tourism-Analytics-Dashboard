@@ -123,13 +123,13 @@ def buat_deck(t: pd.DataFrame, terpilih: str | None = None) -> pdk.Deck:
         s = d[d["attraction"] == terpilih]
         if len(s):
             layers.append(pdk.Layer("ScatterplotLayer", s, id="terpilih", pickable=False, get_position="[longitude, latitude]", get_radius=22,
-                                    radius_units="pixels", stroked=True, filled=False, get_line_color=[15, 45, 82, 255],
+                                    radius_units="pixels", stroked=True, filled=False, get_line_color=[131, 45, 12, 255],
                                     line_width_min_pixels=3))
     layers.append(pdk.Layer("IconLayer", d, id="atraksi", get_icon="icon_data", get_position="[longitude, latitude]",
                             get_size=5, size_scale=8, pickable=True, auto_highlight=True))
     tooltip = {"html": "<b>{attraction}</b><br/>⭐ {rating_txt} · {n_txt} ulasan<br/>"
                        "<span style='opacity:.85'>{destinasi} · {alamat}</span>",
-               "style": {"backgroundColor": "#0F2D52", "color": "white", "fontFamily": "Poppins, sans-serif",
+               "style": {"backgroundColor": C.NAVY, "color": "white", "fontFamily": "Poppins, sans-serif",
                          "fontSize": "12px", "borderRadius": "8px", "maxWidth": "260px"}}
     view = pdk.ViewState(latitude=-7.95, longitude=112.2, zoom=6.5, pitch=0)
     return pdk.Deck(layers=layers, initial_view_state=view, map_style="light", tooltip=tooltip)

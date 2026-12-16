@@ -216,7 +216,7 @@ def render(jenis: str) -> None:
                                               customdata=np.c_[t["Transaksi"], t["Rating"], t["Pct_4_5"]],
                                               hovertemplate="<b>%{location}</b><br>Transaksi %{customdata[0]:,}<br>Rating %{customdata[1]:.2f}"
                                                             "<br>4–5: %{customdata[2]:.1f}%<extra></extra>"))
-                fig.update_geos(showframe=False, showcoastlines=False, showcountries=True, countrycolor="#cfd4d9", landcolor="#eceff2",
+                fig.update_geos(showframe=False, showcoastlines=False, showcountries=True, countrycolor="#DCCBAF", landcolor="#F8EEDC",
                                 projection_type="natural earth", lataxis_range=[-58, 85])
                 fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=470, paper_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig, width="stretch")

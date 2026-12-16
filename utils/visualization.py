@@ -23,7 +23,7 @@ def style(fig: go.Figure, judul: str | None = None, sub: str | None = None, ting
     if judul:
         teks = f"<b>{judul}</b>"
         if sub:
-            teks += f"<br><span style='font-size:12px;color:#6B7C93'>{sub}</span>"
+            teks += f"<br><span style='font-size:12px;color:{C.GELAP}'>{sub}</span>"
     top_margin = 112 if sub else (88 if legend else 56)
     top_margin = top_margin if judul else 16
     fig.update_layout(
@@ -34,7 +34,7 @@ def style(fig: go.Figure, judul: str | None = None, sub: str | None = None, ting
         legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, bgcolor="rgba(0,0,0,0)",
                     font=dict(size=11)),
         transition=dict(duration=400))
-    fig.update_xaxes(showgrid=False, zeroline=False, showline=True, linecolor="#D9DEE7", automargin=True)
+    fig.update_xaxes(showgrid=False, zeroline=False, showline=True, linecolor="#DCCBAF", automargin=True)
     fig.update_yaxes(showgrid=False, zeroline=False, automargin=True)
     return fig
 
