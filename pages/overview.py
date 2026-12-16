@@ -55,14 +55,21 @@ def render():
         fig.update_yaxes(visible=False)
         st.plotly_chart(fig, width="stretch")
     with b:
-        fig = go.Figure()
-        for per, g in th.groupby("Periode"):
-            fig.add_trace(go.Scatter(x=[str(y) for y in g.index], y=g["Rating"], mode="lines+markers", name=per,
-                                     line=dict(color=C.WARNA_PERIODE[per], width=3), marker=dict(size=9),
-                                     error_y=dict(type="data", array=g["CI95"], color=C.WARNA_PERIODE[per], thickness=1.2, width=4),
-                                     customdata=np.c_[g["Transaksi"], g["Cakupan"]],
-                                     hovertemplate="%{x}: %{y:.2f} ± %{error_y.array:.2f}<br>%{customdata[0]:,} transaksi · %{customdata[1]}<extra></extra>"))
-        style(fig, "Rata-rata rating per tahun", "Garis vertikal = selang kepercayaan 95%; makin kecil n, makin lebar", 380, True)
+        fig = go.Figure(go.Scatter(
+            x=[str(y) for y in th.index], y=th["Rating"], mode="lines+markers",
+            line=dict(color=C.GELAP, width=2),
+            marker=dict(size=9, color=[C.WARNA_PERIODE[per] for per in th["Periode"]]),
+            error_y=dict(type="data", array=th["CI95"], color=C.GELAP, thickness=1.2, width=4),
+            customdata=np.c_[th["Transaksi"], th["Cakupan"], th["Periode"]],
+            hovertemplate="%{x}: %{y:.2f} ± %{error_y.array:.2f}<br>%{customdata[2]}<br>"
+                          "%{customdata[0]:,} transaksi · %{customdata[1]}<extra></extra>"))
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", marker=dict(size=9, color=C.BIRU),
+                                 name=C.PERIODE_PRE))
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", marker=dict(size=9, color=C.ORANYE),
+                                 name=C.PERIODE_PANDEMI))
+        style(fig, "Rata-rata rating per tahun",
+              "Garis vertikal = selang kepercayaan 95%",
+              380, True)
         fig.update_yaxes(title="Rata-rata rating", visible=True, range=[max(1, th["Rating"].min() - 0.4), 5])
         st.plotly_chart(fig, width="stretch")
     r_min, r_max = th["Rating"].idxmin(), th["Rating"].idxmax()
@@ -138,9 +145,13 @@ def render():
             fig.update_xaxes(title="Rating")
             st.plotly_chart(fig, width="stretch")
     with b:
-        w = f["Wisatawan"].value_counts()
-        st.plotly_chart(donut(w.index, w.values, [{"Domestik": C.HIJAU, "Mancanegara": C.BIRU}.get(x, C.ABU) for x in w.index],
-                              "Asal wisatawan", "Domestik vs mancanegara", 340), width="stretch")
+        w = d["Wisatawan"].value_counts()
+        if d.empty:
+            st.info("Tidak ada data untuk donat asal wisatawan pada periode ini.")
+        else:
+            st.plotly_chart(donut(w.index, w.values,
+                                  [{"Domestik": C.HIJAU, "Mancanegara": C.BIRU}.get(x, C.ABU) for x in w.index],
+                                  "Asal wisatawan", "Domestik vs mancanegara", 340), width="stretch")
     ui.note(f"Distribusi rating condong ke nilai tinggi: median {idn(f['Rating'].median(), 0)}, rata-rata {idn(f['Rating'].mean(), 2)}. "
             "Rating yang terkumpul di nilai tinggi membuat perbedaan antar atraksi kecil dan perlu dibaca bersama jumlah transaksi.")
 
@@ -187,3 +198,4 @@ def render():
 
 
 render()
+
