@@ -58,8 +58,8 @@ def render():
     # ---------------------------------------------------------------- Segmen atraksi
     ui.section("Posisi atraksi: popularitas dan kepuasan")
     cols = st.columns(2)
-    info = {"Star Attractions": ("Populer dan berating tinggi", C.BIRU), "Hidden Gems": ("Berating tinggi, kurang dikunjungi", C.HIJAU),
-            "Popular but Underperforming": ("Ramai tetapi berating rendah", C.ORANYE), "Low Priority": ("Kurang ramai dan berating rendah", C.GELAP)}
+    info = {"Star Attractions": ("Populer dan berating tinggi", C.HIJAU_TUA), "Hidden Gems": ("Berating tinggi, kurang dikunjungi", C.HIJAU_SEDANG),
+            "Popular but Underperforming": ("Ramai tetapi berating rendah", C.ORANYE), "Low Priority": ("Kurang ramai dan berating rendah", C.COKLAT_TUA)}
     for i, k in enumerate(S.KATEGORI):
         g = st_[st_["Segmen"] == k].sort_values("Transaksi", ascending=False)
         with cols[i % 2]:

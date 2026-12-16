@@ -57,13 +57,13 @@ def render():
     with b:
         fig = go.Figure(go.Scatter(
             x=[str(y) for y in th.index], y=th["Rating"], mode="lines+markers",
-            line=dict(color=C.GELAP, width=2),
+            line=dict(color=C.COKLAT_TUA, width=2),
             marker=dict(size=9, color=[C.WARNA_PERIODE[per] for per in th["Periode"]]),
-            error_y=dict(type="data", array=th["CI95"], color=C.GELAP, thickness=1.2, width=4),
+            error_y=dict(type="data", array=th["CI95"], color=C.COKLAT_TUA, thickness=1.2, width=4),
             customdata=np.c_[th["Transaksi"], th["Cakupan"], th["Periode"]],
             hovertemplate="%{x}: %{y:.2f} ± %{error_y.array:.2f}<br>%{customdata[2]}<br>"
                           "%{customdata[0]:,} transaksi · %{customdata[1]}<extra></extra>"))
-        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", marker=dict(size=9, color=C.BIRU),
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", marker=dict(size=9, color=C.HIJAU_TUA),
                                  name=C.PERIODE_PRE))
         fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", marker=dict(size=9, color=C.ORANYE),
                                  name=C.PERIODE_PANDEMI))
@@ -105,7 +105,7 @@ def render():
             st.plotly_chart(fig, width="stretch")
         with c3:
             fig = go.Figure(go.Bar(x=tab_p.index, y=tab_p["Rating_rata2"], marker_color=warna_p,
-                                   error_y=dict(type="data", array=tab_p["CI95"], color=C.GELAP),
+                                   error_y=dict(type="data", array=tab_p["CI95"], color=C.COKLAT_TUA),
                                    text=[idn(v, 2) for v in tab_p["Rating_rata2"]], textposition="outside", cliponaxis=False))
             style(fig, "Rata-rata rating", "Garis = selang kepercayaan 95%", 330)
             fig.update_yaxes(range=[max(1, tab_p["Rating_rata2"].min() - 0.8), 5], visible=False)
@@ -137,7 +137,7 @@ def render():
             st.info("Tidak ada data untuk periode ini.")
         else:
             r = d["Rating"].round().astype(int).value_counts(normalize=True).reindex(range(1, 6), fill_value=0) * 100
-            fig = go.Figure(go.Bar(x=[str(k) for k in r.index], y=r.values, marker_color=[C.ABU if k <= 3 else C.BIRU for k in r.index],
+            fig = go.Figure(go.Bar(x=[str(k) for k in r.index], y=r.values, marker_color=[C.HIJAU_SAGE if k <= 3 else C.HIJAU_TUA for k in r.index],
                                    text=[f"{v:.0f}%" for v in r.values], textposition="outside", cliponaxis=False,
                                    hovertemplate="Rating %{x}: %{y:.1f}%<extra></extra>"))
             style(fig, f"{idn(r.loc[[4, 5]].sum(), 0)}% ulasan memberi rating 4–5", f"% transaksi per nilai rating · n = {idn(len(d))}", 340)
@@ -150,7 +150,7 @@ def render():
             st.info("Tidak ada data untuk donat asal wisatawan pada periode ini.")
         else:
             st.plotly_chart(donut(w.index, w.values,
-                                  [{"Domestik": C.HIJAU, "Mancanegara": C.BIRU}.get(x, C.ABU) for x in w.index],
+                                  [{"Domestik": C.HIJAU_SEDANG, "Mancanegara": C.HIJAU_TUA}.get(x, C.HIJAU_SAGE) for x in w.index],
                                   "Asal wisatawan", "Domestik vs mancanegara", 340), width="stretch")
     ui.note(f"Distribusi rating condong ke nilai tinggi: median {idn(f['Rating'].median(), 0)}, rata-rata {idn(f['Rating'].mean(), 2)}. "
             "Rating yang terkumpul di nilai tinggi membuat perbedaan antar atraksi kecil dan perlu dibaca bersama jumlah transaksi.")
@@ -178,8 +178,8 @@ def render():
             else:
                 st.caption("TransactionId tidak ada di salah satu file, sehingga alasan baris dibuang tidak dapat dihitung.")
         yr = bd["tahun"]
-        fig = go.Figure([go.Bar(name="Raw", x=yr.index.astype(str), y=yr["Raw"], marker_color=C.ABU),
-                         go.Bar(name="Cleaned", x=yr.index.astype(str), y=yr["Cleaned"], marker_color=C.BIRU)])
+        fig = go.Figure([go.Bar(name="Raw", x=yr.index.astype(str), y=yr["Raw"], marker_color=C.HIJAU_SAGE),
+                         go.Bar(name="Cleaned", x=yr.index.astype(str), y=yr["Cleaned"], marker_color=C.HIJAU_TUA)])
         fig.update_layout(barmode="group")
         style(fig, "Jumlah baris per tahun sebelum dan sesudah cleaning", None, 320, True)
         st.plotly_chart(fig, width="stretch")

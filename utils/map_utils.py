@@ -17,7 +17,8 @@ import streamlit as st
 from . import config as C
 from .visualization import idn
 
-WARNA_PIN = {"Bali": C.BIRU, "Malang": C.HIJAU, "Yogyakarta": C.PINK}
+WARNA_PIN = C.WARNA_DESTINASI
+WARNA_GARIS_PIN = {"Yogyakarta": C.HIJAU_TUA}
 
 
 def slug(nama: str) -> str:
@@ -28,9 +29,9 @@ def _kunci(nama: str) -> str:
     return re.sub(r"[^a-z0-9]", "", str(nama).lower())
 
 
-def _ikon(warna: str) -> dict:
+def _ikon(warna: str, warna_garis: str = "white") -> dict:
     svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='84' viewBox='0 0 64 84'>"
-           f"<path d='M32 2C15 2 2 15 2 32c0 23 30 50 30 50s30-27 30-50C62 15 49 2 32 2z' fill='{warna}' stroke='white' stroke-width='4'/>"
+           f"<path d='M32 2C15 2 2 15 2 32c0 23 30 50 30 50s30-27 30-50C62 15 49 2 32 2z' fill='{warna}' stroke='{warna_garis}' stroke-width='4'/>"
            "<circle cx='32' cy='32' r='12' fill='white'/></svg>")
     return {"url": "data:image/svg+xml;charset=utf-8," + quote(svg), "width": 64, "height": 84, "anchorY": 84}
 
@@ -117,19 +118,20 @@ def ambil_atraksi_klik(ev) -> str | None:
 
 def buat_deck(t: pd.DataFrame, terpilih: str | None = None) -> pdk.Deck:
     d = t[["attraction", "destinasi", "alamat", "latitude", "longitude", "rating_txt", "n_txt"]].copy()
-    d["icon_data"] = d["destinasi"].map(lambda x: _ikon(WARNA_PIN.get(x, C.BIRU)))
+    d["icon_data"] = d["destinasi"].map(
+        lambda x: _ikon(WARNA_PIN.get(x, C.HIJAU_TUA), WARNA_GARIS_PIN.get(x, "white")))
     layers = []
     if terpilih:
         s = d[d["attraction"] == terpilih]
         if len(s):
             layers.append(pdk.Layer("ScatterplotLayer", s, id="terpilih", pickable=False, get_position="[longitude, latitude]", get_radius=22,
-                                    radius_units="pixels", stroked=True, filled=False, get_line_color=[131, 45, 12, 255],
+                                    radius_units="pixels", stroked=True, filled=False, get_line_color=[53, 94, 59, 255],
                                     line_width_min_pixels=3))
     layers.append(pdk.Layer("IconLayer", d, id="atraksi", get_icon="icon_data", get_position="[longitude, latitude]",
                             get_size=5, size_scale=8, pickable=True, auto_highlight=True))
     tooltip = {"html": "<b>{attraction}</b><br/>⭐ {rating_txt} · {n_txt} ulasan<br/>"
                        "<span style='opacity:.85'>{destinasi} · {alamat}</span>",
-               "style": {"backgroundColor": C.NAVY, "color": "white", "fontFamily": "Poppins, sans-serif",
+               "style": {"backgroundColor": C.COKLAT_TUA, "color": "white", "fontFamily": "Poppins, sans-serif",
                          "fontSize": "12px", "borderRadius": "8px", "maxWidth": "260px"}}
     view = pdk.ViewState(latitude=-7.95, longitude=112.2, zoom=6.5, pitch=0)
     return pdk.Deck(layers=layers, initial_view_state=view, map_style="light", tooltip=tooltip)

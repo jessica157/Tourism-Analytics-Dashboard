@@ -11,7 +11,7 @@ from utils import ui
 from utils.data_loader import get_data, panel_data_hilang
 from utils.visualization import idn, peringkat_tabel_format, style
 
-WARNA_SEG = {"Star Attractions": C.BIRU, "Hidden Gems": C.HIJAU, "Popular but Underperforming": C.ORANYE, "Low Priority": C.ABU}
+WARNA_SEG = {"Star Attractions": C.HIJAU_TUA, "Hidden Gems": C.HIJAU_SEDANG, "Popular but Underperforming": C.ORANYE, "Low Priority": C.HIJAU_SAGE}
 
 
 def render():
@@ -48,17 +48,17 @@ def render():
             fig = go.Figure()
             for d, g in agg.groupby("Destinasi"):
                 fig.add_trace(go.Scatter(x=g["Transaksi"], y=g["Rating"], mode="markers", name=d,
-                                         marker=dict(size=np.where(g["Transaksi"] < min_rating, 9, 13), color=C.WARNA_DESTINASI.get(d, C.ABU),
+                                         marker=dict(size=np.where(g["Transaksi"] < min_rating, 9, 13), color=C.WARNA_DESTINASI.get(d, C.HIJAU_SAGE),
                                                      symbol=np.where(g["Transaksi"] < min_rating, "diamond-open", "circle"), line=dict(color="white", width=1)),
                                          customdata=np.c_[g.index, g["Median"], g["Pct_4_5"]],
                                          hovertemplate="<b>%{customdata[0]}</b><br>Transaksi %{x:,}<br>Rata-rata %{y:.2f} · median %{customdata[1]:.1f}"
                                                        "<br>Rating 4–5: %{customdata[2]:.1f}%<extra></extra>"))
             xs = np.linspace(np.log10(agg["Transaksi"].min()), np.log10(agg["Transaksi"].max()), 50)
             fig.add_trace(go.Scatter(x=10 ** xs, y=res["tren"]["a"] + res["tren"]["b"] * xs, mode="lines", name="Tren (OLS pada log n)",
-                                     line=dict(color=C.GELAP, dash="dash", width=1.5), hoverinfo="skip"))
+                                     line=dict(color=C.COKLAT_TUA, dash="dash", width=1.5), hoverinfo="skip"))
             for r_ in pd.concat([agg.nlargest(3, "Transaksi"), agg.nlargest(2, "Rating"), agg.nsmallest(2, "Rating")]).drop_duplicates().itertuples():
                 fig.add_annotation(x=np.log10(r_.Transaksi), y=r_.Rating, text=r_.Index, showarrow=False, xanchor="left", xshift=8, yshift=6,
-                                   font=dict(size=10, color=C.GELAP))
+                                   font=dict(size=10, color=C.COKLAT_TUA))
             style(fig, "Popularitas vs kepuasan setiap atraksi", "Setiap titik = 1 atraksi · belah ketupat = transaksi di bawah batas bukti terbatas", 480, True)
             fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)")
             fig.update_yaxes(title="Rata-rata rating", visible=True)
@@ -94,8 +94,8 @@ def render():
                                      textposition="top center", textfont=dict(size=9),
                                      marker=dict(size=13, color=WARNA_SEG[k], line=dict(color="white", width=1)),
                                      hovertemplate="<b>%{text}</b><br>Transaksi %{x:,}<br>Rating %{y:.2f}<extra></extra>"))
-        fig.add_vline(x=seg["med_n"], line_dash="dash", line_color=C.GELAP)
-        fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.GELAP)
+        fig.add_vline(x=seg["med_n"], line_dash="dash", line_color=C.COKLAT_TUA)
+        fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.COKLAT_TUA)
         style(fig, "Peta kuadran atraksi", "Garis putus = median jumlah transaksi dan median rating", 540, True)
         fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)")
         fig.update_yaxes(title="Rata-rata rating", visible=True)
@@ -164,11 +164,11 @@ def render():
                     ("Atraksi efektif (1/HHI)", idn(ko["eff"], 1), f"HHI = {idn(ko['hhi'], 3)}")])
         st.write("")
         fig = go.Figure()
-        fig.add_trace(go.Bar(x=tt.index, y=tt["Transaksi"], name="Transaksi", marker_color=[C.WARNA_DESTINASI.get(d, C.ABU) for d in tt["Destinasi"]],
+        fig.add_trace(go.Bar(x=tt.index, y=tt["Transaksi"], name="Transaksi", marker_color=[C.WARNA_DESTINASI.get(d, C.HIJAU_SAGE) for d in tt["Destinasi"]],
                              hovertemplate="%{x}<br>%{y:,} transaksi<extra></extra>"))
-        fig.add_trace(go.Scatter(x=tt.index, y=tt["Kumulatif_%"], name="Kumulatif (%)", yaxis="y2", mode="lines+markers", line=dict(color=C.NAVY, width=2.5),
+        fig.add_trace(go.Scatter(x=tt.index, y=tt["Kumulatif_%"], name="Kumulatif (%)", yaxis="y2", mode="lines+markers", line=dict(color=C.COKLAT_TUA, width=2.5),
                                  hovertemplate="%{x}<br>Kumulatif %{y:.1f}%<extra></extra>"))
-        fig.add_hline(y=80, line_dash="dash", line_color=C.PINK, yref="y2", annotation_text="80%", annotation_position="top right")
+        fig.add_hline(y=80, line_dash="dash", line_color=C.ORANYE, yref="y2", annotation_text="80%", annotation_position="top right")
         style(fig, "Pareto: kontribusi atraksi terhadap total transaksi", "Warna batang = kota tujuan · garis = kumulatif %", 460, True)
         fig.update_layout(yaxis2=dict(overlaying="y", side="right", range=[0, 105], title="Kumulatif (%)", showgrid=False))
         fig.update_xaxes(tickangle=-50)

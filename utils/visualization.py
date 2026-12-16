@@ -23,12 +23,12 @@ def style(fig: go.Figure, judul: str | None = None, sub: str | None = None, ting
     if judul:
         teks = f"<b>{judul}</b>"
         if sub:
-            teks += f"<br><span style='font-size:12px;color:{C.GELAP}'>{sub}</span>"
+            teks += f"<br><span style='font-size:12px;color:{C.COKLAT_TUA}'>{sub}</span>"
     top_margin = 112 if sub else (88 if legend else 56)
     top_margin = top_margin if judul else 16
     fig.update_layout(
-        title=dict(text=teks, x=0, xanchor="left", font=dict(size=15, color=C.NAVY, family=FONT)),
-        font=dict(family=FONT, size=12, color=C.GELAP), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        title=dict(text=teks, x=0, xanchor="left", font=dict(size=15, color=C.COKLAT_TUA, family=FONT)),
+        font=dict(family=FONT, size=12, color=C.COKLAT_TUA), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         height=tinggi, showlegend=legend, bargap=0.25, hoverlabel=dict(bgcolor="white", font_family=FONT),
         margin=dict(l=8, r=16, b=42, t=top_margin),
         legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, bgcolor="rgba(0,0,0,0)",
@@ -39,11 +39,11 @@ def style(fig: go.Figure, judul: str | None = None, sub: str | None = None, ting
     return fig
 
 
-def bar_h(labels, values, teks=None, warna=C.BIRU, sorot=None, tinggi=None, judul=None, sub=None, rentang=None,
+def bar_h(labels, values, teks=None, warna=C.HIJAU_TUA, sorot=None, tinggi=None, judul=None, sub=None, rentang=None,
           hover=None) -> go.Figure:
     labels, values = list(labels), list(values)
     teks = teks if teks is not None else [idn(v) for v in values]
-    cols = ([warna if (sorot is None or l in sorot) else C.ABU for l in labels] if not isinstance(warna, list) else warna)
+    cols = ([warna if (sorot is None or l in sorot) else C.HIJAU_SAGE for l in labels] if not isinstance(warna, list) else warna)
     fig = go.Figure(go.Bar(y=labels, x=values, orientation="h", marker_color=cols, text=teks, textposition="outside",
                            cliponaxis=False, customdata=hover,
                            hovertemplate="%{y}<br>%{text}<extra></extra>" if hover is None else

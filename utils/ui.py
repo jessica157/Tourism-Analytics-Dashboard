@@ -42,26 +42,26 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textare
 .hero {{ background: linear-gradient(120deg, #F2DBBA 0%, #AAB897 55%, #6D7F59 100%); border-radius: 20px;
          padding: 26px 30px; margin-bottom: 18px; animation: fadeUp .6s ease-out both;
          box-shadow: 0 6px 20px rgba(131, 45, 12, .12); }}
-.hero h1 {{ color: {C.NAVY}; font-size: 2rem; margin: 0 0 4px 0; font-weight: 700; }}
+.hero h1 {{ color: {C.COKLAT_TUA}; font-size: 2rem; margin: 0 0 4px 0; font-weight: 700; }}
 .hero p {{ color: #5B361F; margin: 0; font-size: 1rem; }}
 .card {{ background: #FFFDF8; border-radius: 16px; padding: 16px 18px; border: 1px solid #DCCBAF;
          box-shadow: 0 4px 14px rgba(131, 45, 12, .08); animation: fadeUp .6s ease-out both; height: 100%;
          transition: transform .25s ease, box-shadow .25s ease; }}
 .card:hover {{ transform: translateY(-3px); box-shadow: 0 8px 20px rgba(131, 45, 12, .16); }}
 .card .label {{ color: #6D604F; font-size: .82rem; margin-bottom: 2px; }}
-.card .value {{ color: {C.NAVY}; font-size: 1.65rem; font-weight: 700; line-height: 1.2; }}
+.card .value {{ color: {C.COKLAT_TUA}; font-size: 1.65rem; font-weight: 700; line-height: 1.2; }}
 .card .sub {{ color: #6D604F; font-size: .76rem; }}
 [data-testid="stColumn"]:nth-child(2) .card {{ animation-delay: .07s; }}
 [data-testid="stColumn"]:nth-child(3) .card {{ animation-delay: .14s; }}
 [data-testid="stColumn"]:nth-child(4) .card {{ animation-delay: .21s; }}
 [data-testid="stColumn"]:nth-child(5) .card {{ animation-delay: .28s; }}
-.note {{ background: #F8EEDC; border-left: 5px solid {C.BIRU}; border-radius: 10px; padding: 12px 16px; color: #4F3A29;
+.note {{ background: #F8EEDC; border-left: 5px solid {C.HIJAU_TUA}; border-radius: 10px; padding: 12px 16px; color: {C.COKLAT_GELAP};
          animation: fadeUp .6s ease-out both; margin: 6px 0 10px 0; font-size: .93rem; }}
 .note.warn {{ background: #F2DBBA; border-left-color: {C.ORANYE}; }}
-.note.pink {{ background: #F5E2D2; border-left-color: {C.PINK}; }}
-.section-title {{ color: {C.NAVY}; font-weight: 700; font-size: 1.2rem; margin: 12px 0 4px 0; }}
+.note.pink {{ background: #F5E2D2; border-left-color: {C.ORANYE}; }}
+.section-title {{ color: {C.COKLAT_TUA}; font-weight: 700; font-size: 1.2rem; margin: 12px 0 4px 0; }}
 .chip {{ display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 600;
-         background: #E6EADA; color: {C.BIRU}; margin-right: 6px; }}
+         background: #E6EADA; color: {C.HIJAU_TUA}; margin-right: 6px; }}
 .chip.warn {{ background: #F2DBBA; color: #832D0C; }}
 .chip.ok {{ background: #AAB897; color: #3F5032; }}
 .photo-ph {{ border: 2px dashed #AAB897; border-radius: 14px; padding: 40px 12px; text-align: center; color: #6D604F;

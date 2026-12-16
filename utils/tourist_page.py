@@ -75,7 +75,7 @@ def render(jenis: str) -> None:
                 st.info("Tidak ada atraksi yang memenuhi batas minimal transaksi.")
             else:
                 fig = bar_h(ok.index, ok["Rating"], [f"{idn(r, 2)} (n={idn(n)})" for r, n in zip(ok["Rating"], ok["Transaksi"])],
-                            C.HIJAU, tinggi=380, judul="10 destinasi dengan rating tertinggi",
+                            C.HIJAU_SEDANG, tinggi=380, judul="10 destinasi dengan rating tertinggi",
                             sub=f"Minimal {min_n} transaksi", rentang=[max(0, ok["Rating"].min() - 0.8), 5.6])
                 st.plotly_chart(fig, width="stretch")
         p, r = agg.iloc[0], agg[agg["Transaksi"] >= min_n].sort_values("Rating", ascending=False)
@@ -135,12 +135,12 @@ def render(jenis: str) -> None:
                               key=f"mb_{jenis}")
             y = pb["rata"] if tampil.startswith("Rata") else pb["indeks"]
             tinggi_b = pb["indeks"] >= 105
-            fig = go.Figure(go.Bar(x=C.BULAN, y=y.values, marker_color=[warna if t else C.ABU for t in tinggi_b],
+            fig = go.Figure(go.Bar(x=C.BULAN, y=y.values, marker_color=[warna if t else C.HIJAU_SAGE for t in tinggi_b],
                                    text=[idn(v, 0) for v in y.values], textposition="outside",
                                    customdata=np.c_[pb["tahun_data"].values, pb["indeks"].values],
                                    hovertemplate="%{x}: %{y:.1f}<br>Indeks %{customdata[1]:.0f} · dari %{customdata[0]} tahun<extra></extra>"))
             if not tampil.startswith("Rata"):
-                fig.add_hline(y=100, line_dash="dash", line_color=C.GELAP)
+                fig.add_hline(y=100, line_dash="dash", line_color=C.COKLAT_TUA)
             ramai = ", ".join(C.BULAN[m - 1] for m in pb["indeks"].index[tinggi_b]) or "tidak ada bulan yang jelas menonjol"
             style(fig, f"Bulan ramai (indeks ≥ 105): {ramai}", "Warna = bulan dengan indeks ≥ 105", 340)
             fig.update_yaxes(visible=False)
@@ -170,11 +170,11 @@ def render(jenis: str) -> None:
         ip = P.indeks_preferensi(df, lw, kat).dropna(subset=["Indeks"])
         ip = ip[ip["Porsi_A_%"] >= 0.5].sort_values("Indeks", ascending=True)
         fig = go.Figure(go.Bar(y=ip.index, x=ip["Indeks"], orientation="h",
-                               marker_color=[warna if v >= 100 else C.ABU for v in ip["Indeks"]],
+                               marker_color=[warna if v >= 100 else C.HIJAU_SAGE for v in ip["Indeks"]],
                                text=[f"{idn(v, 0)}" for v in ip["Indeks"]], textposition="outside", cliponaxis=False,
                                customdata=np.c_[ip["Porsi_A_%"], ip["Porsi_B_%"]],
                                hovertemplate="%{y}<br>Indeks %{x:.0f}<br>Segmen ini %{customdata[0]:.1f}% vs pembanding %{customdata[1]:.1f}%<extra></extra>"))
-        fig.add_vline(x=100, line_dash="dash", line_color=C.GELAP)
+        fig.add_vline(x=100, line_dash="dash", line_color=C.COKLAT_TUA)
         style(fig, f"Kategori yang lebih diminati wisatawan {jenis.lower()}", "Indeks preferensi (100 = sama dengan pembanding)",
               max(280, 28 * len(ip) + 100))
         fig.update_xaxes(visible=False)
@@ -198,7 +198,7 @@ def render(jenis: str) -> None:
             with a:
                 topn = neg.head(15)
                 fig = bar_h(topn.index, topn["Transaksi"], [f"{idn(n)} ({idn(p, 1)}%)" for n, p in zip(topn["Transaksi"], topn["Porsi_%"])],
-                            C.BIRU, tinggi=470, judul="15 negara asal terbanyak", sub="Jumlah transaksi",
+                            C.HIJAU_TUA, tinggi=470, judul="15 negara asal terbanyak", sub="Jumlah transaksi",
                             hover=[f"Rating {idn(r, 2)}" for r in topn["Rating"]])
                 st.plotly_chart(fig, width="stretch")
             with b:
@@ -264,9 +264,9 @@ def render(jenis: str) -> None:
                                     "% Rating 4–5": df.groupby("Country")["Tinggi"].mean().reindex(tab.index) * 100})
                 out = out.sort_values("% Malang", ascending=False)
                 tp = out.head(12).iloc[::-1]
-                fig = go.Figure(go.Scatter(x=tp["% Malang"], y=tp.index, mode="markers", marker=dict(color=C.HIJAU, size=10),
+                fig = go.Figure(go.Scatter(x=tp["% Malang"], y=tp.index, mode="markers", marker=dict(color=C.HIJAU_SEDANG, size=10),
                                            error_x=dict(type="data", symmetric=False, array=tp["CI atas"] - tp["% Malang"],
-                                                        arrayminus=tp["% Malang"] - tp["CI bawah"], color=C.HIJAU),
+                                                        arrayminus=tp["% Malang"] - tp["CI bawah"], color=C.HIJAU_SEDANG),
                                            customdata=np.c_[tp["Transaksi"], tp["CI bawah"], tp["CI atas"]],
                                            hovertemplate="%{y}<br>%{x:.1f}% (CI %{customdata[1]:.1f}–%{customdata[2]:.1f})<br>%{customdata[0]:,} transaksi<extra></extra>"))
                 style(fig, "% transaksi ke Malang menurut negara asal", "Selang kepercayaan Wilson 95%", 420)
