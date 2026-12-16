@@ -47,7 +47,7 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textare
 .card {{ background: #FFFDF8; border-radius: 16px; padding: 16px 18px; border: 1px solid #DCCBAF;
          box-shadow: 0 4px 14px rgba(131, 45, 12, .08); animation: fadeUp .6s ease-out both; height: 100%;
          transition: transform .25s ease, box-shadow .25s ease; }}
-.card.kpi-card {{ height: 120px; box-sizing: border-box; }}
+.card.kpi-card {{ height: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }}
 .card:hover {{ transform: translateY(-3px); box-shadow: 0 8px 20px rgba(131, 45, 12, .16); }}
 .card .label {{ color: #6D604F; font-size: .82rem; margin-bottom: 2px; }}
 .card .value {{ color: {C.COKLAT_TUA}; font-size: 1.65rem; font-weight: 700; line-height: 1.2; }}
