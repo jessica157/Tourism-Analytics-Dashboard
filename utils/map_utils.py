@@ -18,7 +18,7 @@ from . import config as C
 from .visualization import idn
 
 WARNA_PIN = C.WARNA_DESTINASI
-WARNA_GARIS_PIN = {"Yogyakarta": C.HIJAU_TUA}
+WARNA_GARIS_PIN = {}
 
 
 def slug(nama: str) -> str:
