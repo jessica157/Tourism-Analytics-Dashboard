@@ -153,15 +153,6 @@ def kartu_destinasi(r: pd.Series) -> None:
     a.metric("Rata-rata rating", r["rating_txt"])
     b.metric("Jumlah transaksi", r["n_txt"])
     st.markdown(f"📍 {r['alamat']}")
-    tipe = str(r.get("tipe_koordinat", "") or "")
-    status = str(r.get("status_koordinat", "") or "")
-    if tipe or status:
-        verif = status.lower().startswith("terverifikasi")
-        st.markdown(f"<span class='chip {'ok' if verif else 'warn'}'>{tipe or 'Koordinat'} · {status or 'status tidak diketahui'}</span>",
-                    unsafe_allow_html=True)
-    cat = r.get("catatan")
-    if isinstance(cat, str) and cat:
-        st.caption(cat)
 
 
 def render_peta(data, key: str = "peta_destinasi") -> None:
@@ -203,10 +194,6 @@ def render_peta(data, key: str = "peta_destinasi") -> None:
             st.markdown("<div class='photo-ph'>Klik marker pada peta atau pilih destinasi untuk melihat kartu informasi "
                         "(foto, rating, jumlah ulasan, alamat).</div>", unsafe_allow_html=True)
 
-    lg = st.columns(3)
-    for col, (d, w) in zip(lg, WARNA_PIN.items()):
-        col.markdown(f"<span class='chip' style='background:{w}22;color:{w}'>● {d}</span>", unsafe_allow_html=True)
-
     if info["hanya_lokasi"] or info["hanya_data"] or info["tanpa_koordinat"]:
         with st.expander("Peringatan pencocokan nama atraksi"):
             if info["hanya_lokasi"]:
@@ -215,3 +202,4 @@ def render_peta(data, key: str = "peta_destinasi") -> None:
                 st.write("Ada di data transaksi tetapi tidak punya koordinat:", info["hanya_data"])
             if info["tanpa_koordinat"]:
                 st.write("Koordinat kosong atau tidak valid:", info["tanpa_koordinat"])
+
