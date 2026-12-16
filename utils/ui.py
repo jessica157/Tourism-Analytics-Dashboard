@@ -140,7 +140,9 @@ def sidebar(pages, aktif, data=None) -> None:
             st.caption("Data raw: " + ("tersedia" if data.raw is not None else "belum ada"))
             st.caption("Koordinat peta: " + ("tersedia" if data.lokasi is not None else "belum ada"))
         st.caption("Final Project ADS · sumber: ulasan TripAdvisor")
-        st.caption("Hubungan yang ditampilkan bersifat asosiasi, bukan sebab-akibat.")
+        st.caption("Pengembangan dashboard ini menggunakan bantuan AI, khususnya untuk debugging. Ide dasar dan analisis "
+                   "dikerjakan oleh manusia. Seluruh penggunaan AI berada di bawah pengawasan dan tanggung jawab manusia; "
+                   "hasil AI tidak langsung digunakan secara keseluruhan.")
 
 
 def hero(judul: str, sub: str) -> None:
