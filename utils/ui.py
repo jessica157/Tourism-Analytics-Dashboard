@@ -83,12 +83,18 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textare
     width: 100%; justify-content: flex-start; text-align: left; border: none; border-left: 4px solid transparent;
     border-radius: 15px; padding: .65rem .9rem; box-shadow: none;
     transition: background-color .25s ease, border-color .25s ease, transform .25s ease; animation: slideIn .5s ease-out both; }}
+[data-testid="stSidebar"] [data-testid^="stBaseButton-"],
+[data-testid="stSidebar"] [data-testid^="stBaseButton-"] button,
+[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {{
+    justify-content: flex-start !important; text-align: left !important; }}
+[data-testid="stSidebar"] [data-testid^="stBaseButton-"] [data-testid="stMarkdownContainer"] {{
+    flex: 1 1 auto; width: 100%; text-align: left !important; }}
 [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {{ background: transparent; }}
 [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {{ background: rgba(255, 255, 255, .12); transform: translateX(4px); }}
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] {{ background: #6D7F59; border-left-color: #F2DBBA; }}
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"]:hover {{ background: #6D7F59; }}
 [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] p, [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] p
-    {{ color: #FFFFFF; font-size: .98rem; margin: 0; }}
+    {{ color: #FFFFFF; font-size: .98rem; margin: 0; width: 100%; text-align: left !important; }}
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] p {{ font-weight: 800; }}
 [data-testid="stSidebar"] hr {{ border-color: rgba(255, 255, 255, .2); }}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {{ color: #F2DBBA; font-size: .77rem; }}
