@@ -102,6 +102,7 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textare
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] p {{ font-weight: 800; }}
 [data-testid="stSidebar"] hr {{ border-color: rgba(255, 255, 255, .2); }}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {{ color: #F2DBBA; font-size: .77rem; }}
+.ai-declaration {{ color: #F2DBBA; font-size: .77rem; line-height: 1.35; text-align: justify; margin: 0; }}
 
 @media (max-width: 768px) {{
   .block-container {{ padding: 1rem .8rem 2rem; }} .hero {{ padding: 18px; }} .hero h1 {{ font-size: 1.45rem; }}
@@ -141,9 +142,12 @@ def sidebar(pages, aktif, data=None) -> None:
             st.caption("Data raw: " + ("tersedia" if data.raw is not None else "belum ada"))
             st.caption("Koordinat peta: " + ("tersedia" if data.lokasi is not None else "belum ada"))
         st.caption("Final Project ADS · sumber: ulasan TripAdvisor")
-        st.caption("Pengembangan dashboard ini menggunakan bantuan AI, khususnya untuk debugging. Ide dasar dan analisis "
-                   "dikerjakan oleh manusia. Seluruh penggunaan AI berada di bawah pengawasan dan tanggung jawab manusia; "
-                   "hasil AI tidak langsung digunakan secara keseluruhan.")
+        st.markdown(
+            '<div class="ai-declaration">Pengembangan dashboard ini menggunakan bantuan AI, khususnya untuk debugging. '
+            "Ide dasar dan analisis dikerjakan oleh manusia. Seluruh penggunaan AI berada di bawah pengawasan dan tanggung "
+            "jawab manusia; hasil AI tidak langsung digunakan secara keseluruhan.</div>",
+            unsafe_allow_html=True,
+        )
 
 
 def hero(judul: str, sub: str) -> None:

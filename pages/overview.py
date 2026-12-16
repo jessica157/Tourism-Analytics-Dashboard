@@ -21,11 +21,10 @@ def render():
     cmp_ = P.bandingkan_periode(f)
     tab_p = cmp_["tabel"]
     n_pre = int(tab_p["Transaksi_total"].get(C.PERIODE_PRE, 0))
-    n_pan = int(tab_p["Transaksi_total"].get(C.PERIODE_PANDEMI, 0))
 
     # ------------------------------------------------------------------ KPI
     ui.kpi_row([
-        ("Total transaksi", idn(len(f)), f"{idn(n_pre)} sebelum pandemi · {idn(n_pan)} selama pandemi"),
+        ("Total transaksi", idn(len(f)), f"{idn(n_pre)} sebelum pandemi"),
         ("Destinasi wisata", str(f["Attraction"].nunique()), f"di {f['Destinasi'].nunique()} kota tujuan"),
         ("Wisatawan (pengguna)", idn(f["UserId"].nunique()), f"{idn(len(f) / f['UserId'].nunique(), 2)} transaksi per pengguna"),
         ("Rata-rata rating", idn(f["Rating"].mean(), 2), f"{idn(f['Tinggi'].mean() * 100, 1)}% memberi rating 4–5"),
