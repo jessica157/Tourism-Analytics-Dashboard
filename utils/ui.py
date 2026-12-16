@@ -167,8 +167,9 @@ def card(label: str, value: str, sub: str = "") -> None:
                 f'<div class="sub">{sub}</div></div>', unsafe_allow_html=True)
 
 
-def kpi_row(items: list[tuple]) -> None:
-    for col, it in zip(st.columns(len(items)), items):
+def kpi_row(items: list[tuple], column_ratios: list[float] | None = None) -> None:
+    columns = st.columns(column_ratios or len(items))
+    for col, it in zip(columns, items):
         with col:
             card(*it)
 
