@@ -86,20 +86,23 @@ def render():
         seg = S.segmentasi_atraksi(agg, min_rating)
         t = seg["tabel"]
         st.markdown(f"<div style='margin:0 0 2px 0'><b>Batas klasifikasi (metodologi):</b> popularitas tinggi bila jumlah transaksi ≥ median antar atraksi (<b>{idn(seg['med_n'], 0)}</b>); "
-                    f"kepuasan tinggi bila rata-rata rating ≥ median antar atraksi (<b>{idn(seg['med_r'], 2)}</b>).</div>", unsafe_allow_html=True)
+                    f"kepuasan tinggi bila rata-rata rating ≥ median antar atraksi (<b>{idn(seg['med_r'], 2)}</b>). "
+                    f"<span style='color:#6D604F'>Garis putus = median jumlah transaksi dan median rating.</span></div>", unsafe_allow_html=True)
         fig = go.Figure()
         for k in S.KATEGORI:
             g = t[t["Segmen"] == k]
-            fig.add_trace(go.Scatter(x=g["Transaksi"], y=g["Rating"], mode="markers+text", name=f"{k} ({len(g)})", text=g.index,
-                                     textposition="top center", textfont=dict(size=9),
-                                     marker=dict(size=13, color=WARNA_SEG[k], line=dict(color="white", width=1)),
-                                     hovertemplate="<b>%{text}</b><br>Transaksi %{x:,}<br>Rating %{y:.2f}<extra></extra>"))
+            fig.add_trace(go.Scatter(x=g["Transaksi"], y=g["Rating"], mode="markers", name=f"{k} ({len(g)})",
+                                     marker=dict(size=11, color=WARNA_SEG[k], line=dict(color="white", width=1)),
+                                     customdata=g.index,
+                                     hovertemplate="<b>%{customdata}</b><br>Transaksi %{x:,}<br>Rating %{y:.2f}<extra></extra>"))
         fig.add_vline(x=seg["med_n"], line_dash="dash", line_color=C.COKLAT_TUA)
         fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.COKLAT_TUA)
-        style(fig, "Peta kuadran atraksi", "Garis putus = median jumlah transaksi dan median rating", 440, True)
-        fig.update_layout(autosize=True, margin=dict(l=8, r=16, b=36, t=84))
-        fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)")
-        fig.update_yaxes(title="Rata-rata rating", visible=True)
+        style(fig, "Peta kuadran atraksi", None, 460, True)
+        fig.update_layout(autosize=True, margin=dict(l=52, r=28, b=64, t=58),
+                           legend=dict(orientation="h", y=-0.12, yanchor="top", x=0, xanchor="left",
+                                      bgcolor="rgba(0,0,0,0)", font=dict(size=10)))
+        fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)", fixedrange=True)
+        fig.update_yaxes(title="Rata-rata rating", visible=True, fixedrange=True, range=[1, 5.2], rangemode="normal")
         st.plotly_chart(fig, width="stretch", config={"responsive": True, "displayModeBar": False})
         cols = st.columns(4)
         arti = {"Star Attractions": "populer dan berating tinggi: pertahankan", "Hidden Gems": "berating tinggi, belum banyak dikunjungi: promosikan",
