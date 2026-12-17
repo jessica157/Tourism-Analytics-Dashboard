@@ -91,17 +91,20 @@ def render():
         fig = go.Figure()
         for k in S.KATEGORI:
             g = t[t["Segmen"] == k]
-            fig.add_trace(go.Scatter(x=g["Transaksi"], y=g["Rating"], mode="markers", name=f"{k} ({len(g)})",
+            fig.add_trace(go.Scatter(x=g["Transaksi"], y=g["Rating"], mode="markers+text", name=f"{k} ({len(g)})",
+                                     text=g.index,
+                                     textposition="top center", textfont=dict(size=7, color=C.COKLAT_TUA),
                                      marker=dict(size=11, color=WARNA_SEG[k], line=dict(color="white", width=1)),
                                      customdata=g.index,
                                      hovertemplate="<b>%{customdata}</b><br>Transaksi %{x:,}<br>Rating %{y:.2f}<extra></extra>"))
         fig.add_vline(x=seg["med_n"], line_dash="dash", line_color=C.COKLAT_TUA)
         fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.COKLAT_TUA)
         style(fig, "Peta kuadran atraksi", None, 460, True)
-        fig.update_layout(autosize=True, margin=dict(l=52, r=28, b=64, t=58),
-                           legend=dict(orientation="h", y=-0.12, yanchor="top", x=0, xanchor="left",
-                                      bgcolor="rgba(0,0,0,0)", font=dict(size=10)))
-        fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)", fixedrange=True)
+        fig.update_layout(autosize=True, margin=dict(l=52, r=28, b=96, t=58),
+                           legend=dict(orientation="h", y=-0.20, yanchor="top", x=0, xanchor="left",
+                                      bgcolor="rgba(0,0,0,0)", font=dict(size=9)))
+        fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)", fixedrange=True,
+                         title_standoff=24)
         fig.update_yaxes(title="Rata-rata rating", visible=True, fixedrange=True, range=[1, 5.2], rangemode="normal")
         st.plotly_chart(fig, width="stretch", config={"responsive": True, "displayModeBar": False})
         cols = st.columns(4)
