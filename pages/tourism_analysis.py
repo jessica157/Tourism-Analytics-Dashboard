@@ -85,8 +85,8 @@ def render():
     with t2:
         seg = S.segmentasi_atraksi(agg, min_rating)
         t = seg["tabel"]
-        st.markdown(f"**Batas klasifikasi (metodologi):** popularitas tinggi bila jumlah transaksi ≥ median antar atraksi (**{idn(seg['med_n'], 0)}**); "
-                    f"kepuasan tinggi bila rata-rata rating ≥ median antar atraksi (**{idn(seg['med_r'], 2)}**).")
+        st.markdown(f"<div style='margin-bottom:-6px'><b>Batas klasifikasi (metodologi):</b> popularitas tinggi bila jumlah transaksi ≥ median antar atraksi (<b>{idn(seg['med_n'], 0)}</b>); "
+                    f"kepuasan tinggi bila rata-rata rating ≥ median antar atraksi (<b>{idn(seg['med_r'], 2)}</b>).</div>", unsafe_allow_html=True)
         fig = go.Figure()
         for k in S.KATEGORI:
             g = t[t["Segmen"] == k]
@@ -96,7 +96,8 @@ def render():
                                      hovertemplate="<b>%{text}</b><br>Transaksi %{x:,}<br>Rating %{y:.2f}<extra></extra>"))
         fig.add_vline(x=seg["med_n"], line_dash="dash", line_color=C.COKLAT_TUA)
         fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.COKLAT_TUA)
-        style(fig, "Peta kuadran atraksi", "Garis putus = median jumlah transaksi dan median rating", 540, True)
+        style(fig, "Peta kuadran atraksi", "Garis putus = median jumlah transaksi dan median rating", 480, True)
+        fig.update_layout(autosize=True, margin=dict(l=8, r=16, b=42, t=112))
         fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)")
         fig.update_yaxes(title="Rata-rata rating", visible=True)
         st.plotly_chart(fig, width="stretch")
