@@ -19,7 +19,6 @@ NAV = [  # (judul, ikon, berkas, url_path)
     ("Local Tourist", ":material/home_pin:", "pages/local_tourist.py", "local-tourist"),
     ("International Tourist", ":material/public:", "pages/international_tourist.py", "international-tourist"),
     ("Tourism Analysis", ":material/query_stats:", "pages/tourism_analysis.py", "tourism-analysis"),
-    ("Insights & Recommendations", ":material/lightbulb:", "pages/insights.py", "insights"),
 ]
 
 CSS = f"""

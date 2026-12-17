@@ -52,7 +52,8 @@ def render(jenis: str) -> None:
              ("Rating 4–5", idn(df["Tinggi"].mean() * 100, 1) + "%", f"rating 1–2: {idn(df['Rendah'].mean() * 100, 1)}%"),
              ("Atraksi dikunjungi", str(df["Attraction"].nunique()), f"dari {semua['Attraction'].nunique()} atraksi"),
              ("Pengguna", idn(df["UserId"].nunique()), f"{df['Country'].nunique()} negara asal")]
-    ui.kpi_row(items)
+    kpi_ratios = [1.3, 1, 1, 1, 1] if jenis in {"Domestik", "Mancanegara"} else None
+    ui.kpi_row(items, column_ratios=kpi_ratios)
     st.write("")
 
     agg = P.agregat_atraksi(df)
