@@ -12,7 +12,6 @@ grafik yang muncul bertahap); warna dan isi disesuaikan untuk pariwisata.
 | **Local Tourist** | Wisatawan domestik: destinasi terpopuler dan berating tertinggi, jenis atraksi, moda perjalanan, tren bulanan (sebelum pandemi), indeks preferensi |
 | **International Tourist** | Seperti Local Tourist, ditambah negara asal (peta dan peringkat), perbandingan preferensi antar negara, dan pasar asal × destinasi (Malang) dengan selang kepercayaan Wilson |
 | **Tourism Analysis** | Popularitas vs kepuasan (Spearman), segmentasi atraksi (Star / Hidden Gems / Popular but Underperforming / Low Priority), moda × jenis atraksi (Chi-Square, Cramér's V, standardized residual), konsentrasi (Pareto, Gini, HHI) |
-| **Insights & Recommendations** | Temuan dan rekomendasi yang disusun otomatis dari hasil analisis, lengkap dengan dasar data dan kehati-hatian |
 
 ## Cara menjalankan (Windows, PowerShell)
 
@@ -100,14 +99,3 @@ utils/
 assets/                      # logo.png, images/ (foto destinasi)
 scripts/                     # make_sample_data.py, fetch_photos.py
 ```
-
-## Yang berubah dibanding versi sebelumnya
-Halaman Predictive Modeling, Segmentation (PCA/klaster negara), dan Geographic Explorer bertingkat tidak lagi menjadi halaman terpisah karena struktur baru
-memiliki lima halaman. Isinya dipertahankan sebagian: peta negara asal dan pasar asal × destinasi ada di International Tourist, sedangkan ringkasan temuan model dan klaster
-dari notebook ada di kotak *Temuan tambahan dari notebook* pada halaman Insights (angka disalin dari notebook, tidak dihitung ulang).
-
-## Pemecahan masalah
-- *Peta kosong atau abu-abu*: butuh internet untuk peta dasar.
-- *"Data belum dapat dimuat"*: periksa nama file (`data_tourism_final.xlsx`) dan folder `data\`.
-- *Nama kolom berbeda*: pesan galat menyebut kolom yang kurang dan kolom yang tersedia.
-- *Kartu destinasi tanpa foto*: lihat bagian Foto di atas.
