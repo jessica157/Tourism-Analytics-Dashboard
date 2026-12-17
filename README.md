@@ -1,6 +1,6 @@
 # Tourism Analytics Dashboard
 
-Dashboard Streamlit untuk analisis ulasan TripAdvisor wisata **Bali, Malang, dan Yogyakarta** (sumber: notebook `FP_ADS_revisi_v3`).
+Dashboard Streamlit untuk analisis ulasan TripAdvisor wisata **Bali, Malang, dan Yogyakarta** (sumber: notebook `Syntax_Darren_5003241053_Jessica_5003241066_Riska_5003241089`).
 Navigasi dan animasi mengikuti dashboard Breast Cancer (sidebar dengan merek dan tombol navigasi, animasi fade-up, hover geser,
 grafik yang muncul bertahap); warna dan isi disesuaikan untuk pariwisata.
 
