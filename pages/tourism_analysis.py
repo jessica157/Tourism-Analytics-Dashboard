@@ -105,7 +105,11 @@ def render():
                                       bgcolor="rgba(0,0,0,0)", font=dict(size=9)))
         fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)", fixedrange=True,
                          title_standoff=24)
-        fig.update_yaxes(title="Rata-rata rating", visible=True, fixedrange=True, range=[1, 5.2], rangemode="normal")
+        rating_min = float(t["Rating"].min())
+        rating_max = float(t["Rating"].max())
+        rating_pad = max(0.05, (rating_max - rating_min) * 0.08)
+        fig.update_yaxes(title="Rata-rata rating", visible=True, fixedrange=True,
+                         range=[max(0, rating_min - rating_pad), min(5, rating_max + rating_pad)], rangemode="normal")
         st.plotly_chart(fig, width="stretch", config={"responsive": True, "displayModeBar": False})
         cols = st.columns(4)
         arti = {"Star Attractions": "populer dan berating tinggi: pertahankan", "Hidden Gems": "berating tinggi, belum banyak dikunjungi: promosikan",
