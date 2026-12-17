@@ -101,7 +101,7 @@ def render():
         fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.COKLAT_TUA)
         style(fig, "Peta kuadran atraksi", None, 460, True)
         fig.update_layout(autosize=True, margin=dict(l=52, r=28, b=96, t=58),
-                           legend=dict(orientation="h", y=-0.20, yanchor="top", x=0, xanchor="left",
+                           legend=dict(orientation="h", y=-0.20, yanchor="top", x=0.5, xanchor="center",
                                       bgcolor="rgba(0,0,0,0)", font=dict(size=9)))
         fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)", fixedrange=True,
                          title_standoff=24)
