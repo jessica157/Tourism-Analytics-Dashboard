@@ -85,7 +85,7 @@ def render():
     with t2:
         seg = S.segmentasi_atraksi(agg, min_rating)
         t = seg["tabel"]
-        st.markdown(f"<div style='margin-bottom:-6px'><b>Batas klasifikasi (metodologi):</b> popularitas tinggi bila jumlah transaksi ≥ median antar atraksi (<b>{idn(seg['med_n'], 0)}</b>); "
+        st.markdown(f"<div style='margin:0 0 2px 0'><b>Batas klasifikasi (metodologi):</b> popularitas tinggi bila jumlah transaksi ≥ median antar atraksi (<b>{idn(seg['med_n'], 0)}</b>); "
                     f"kepuasan tinggi bila rata-rata rating ≥ median antar atraksi (<b>{idn(seg['med_r'], 2)}</b>).</div>", unsafe_allow_html=True)
         fig = go.Figure()
         for k in S.KATEGORI:
@@ -96,11 +96,11 @@ def render():
                                      hovertemplate="<b>%{text}</b><br>Transaksi %{x:,}<br>Rating %{y:.2f}<extra></extra>"))
         fig.add_vline(x=seg["med_n"], line_dash="dash", line_color=C.COKLAT_TUA)
         fig.add_hline(y=seg["med_r"], line_dash="dash", line_color=C.COKLAT_TUA)
-        style(fig, "Peta kuadran atraksi", "Garis putus = median jumlah transaksi dan median rating", 480, True)
-        fig.update_layout(autosize=True, margin=dict(l=8, r=16, b=42, t=112))
+        style(fig, "Peta kuadran atraksi", "Garis putus = median jumlah transaksi dan median rating", 440, True)
+        fig.update_layout(autosize=True, margin=dict(l=8, r=16, b=36, t=84))
         fig.update_xaxes(type="log", title="Jumlah transaksi (skala log)")
         fig.update_yaxes(title="Rata-rata rating", visible=True)
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", config={"responsive": True, "displayModeBar": False})
         cols = st.columns(4)
         arti = {"Star Attractions": "populer dan berating tinggi: pertahankan", "Hidden Gems": "berating tinggi, belum banyak dikunjungi: promosikan",
                 "Popular but Underperforming": "ramai tetapi berating rendah: prioritas perbaikan", "Low Priority": "kurang ramai dan berating rendah: pantau"}
